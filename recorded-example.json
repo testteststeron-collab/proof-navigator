@@ -1,0 +1,57 @@
+{
+  "mode": "full",
+  "context_bytes": 1281957,
+  "context_files": 41,
+  "question": "What supplies the near-full-rank family and the lower bound in star_inequality, and which subsequent lemma uses it to control the prime remainder?",
+  "model": "subq-savant-latest",
+  "finish": "stop",
+  "answer": "- `D.enough_forms` supplies the near-full-rank family: it gives the translate set `t` and the span bound `(1 - 4 / b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ g ∈ t, (D.normalizedPoincare g).range)` used in `star_inequality` — `src/New/Reduction/MainInequality.lean`, lines 139–143.\n- `D.integral_forms_long` supplies the lower bound in `star_inequality`: `D.targetDim * (D.mainAmount - 3 * sizeError) ≤ n * logNormBound + 2 * (D.targetDim * indexBudgetPerDim)` — `src/New/Reduction/MainInequality.lean`, lines 165–168.\n- `Data.primeRemainder_le` subsequently uses `star_inequality` (in `h_main`) to control the prime remainder `primeRemainder P.d P.q₀ D.x` — `src/New/Reduction/OneSidedBound.lean`, lines 52–70.",
+  "usage": {
+    "completion_tokens": 1089,
+    "prompt_tokens": 461464,
+    "total_tokens": 462553,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 844,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "seconds": 20.42,
+  "verified_links": [
+    {
+      "label": "Span bound · MainInequality.lean:139–143",
+      "path": "src/New/Reduction/MainInequality.lean",
+      "from": 139,
+      "to": 143
+    },
+    {
+      "label": "Independent family · MainInequality.lean:157–161",
+      "path": "src/New/Reduction/MainInequality.lean",
+      "from": 157,
+      "to": 161
+    },
+    {
+      "label": "Lower bound · MainInequality.lean:165–168",
+      "path": "src/New/Reduction/MainInequality.lean",
+      "from": 165,
+      "to": 168
+    },
+    {
+      "label": "Direct use · OneSidedBound.lean:52–70",
+      "path": "src/New/Reduction/OneSidedBound.lean",
+      "from": 52,
+      "to": 70,
+      "detail": "The direct call to star_inequality is on line 65."
+    }
+  ],
+  "editor_note": "The first bullet compresses two steps: enough_forms supplies the translate set and span bound. The independent family is constructed by exists_independent_targetForms_bounds using that bound and short forms."
+}

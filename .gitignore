@@ -1,0 +1,6 @@
+.env*
+__pycache__/
+rh-source/
+pilot*.jsonl
+results.jsonl
+.venv/

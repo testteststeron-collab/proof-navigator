@@ -1,0 +1,76 @@
+{
+  "mode": "retrieval",
+  "context_bytes": 17976,
+  "context_files": 5,
+  "question": "What supplies the near-full-rank family and the lower bound in star_inequality, and which subsequent lemma uses it to control the prime remainder?",
+  "model": "subq-savant-latest",
+  "finish": "stop",
+  "answer": "- The near-full-rank family comes from Theorem B, the lemma `enough_forms` (`D.enough_forms`), as listed in src/New/Reduction/MainInequality.lean lines 37–37 (see also GUIDE.md lines 13–13).\n- The lower bound comes from Theorem C, the lemma `integral_forms_long` (`D.integral_forms_long`), built from `TwistedLattice.covolume_add_index_nonneg` and `heightLe_chainDeterminant_one_div`, in src/New/Reduction/MainInequality.lean lines 38–40.\n- The subsequent lemma that uses this to control the prime remainder is `sum_entireL_orders_eq_twisted_of_primeRemainder_le`, whose hypothesis bounds `primeRemainder d q x`, in src/New/Reduction/Zeros/Criterion.lean lines 74–83.",
+  "usage": {
+    "completion_tokens": 632,
+    "prompt_tokens": 5909,
+    "total_tokens": 6541,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 433,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "seconds": 11.16,
+  "excerpts": [
+    {
+      "path": "src/New/Reduction/MainInequality.lean",
+      "from": 1,
+      "to": 48
+    },
+    {
+      "path": "GUIDE.md",
+      "from": 1,
+      "to": 48
+    },
+    {
+      "path": "src/New/Reduction/MainInequality.lean",
+      "from": 37,
+      "to": 84
+    },
+    {
+      "path": "src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean",
+      "from": 145,
+      "to": 192
+    },
+    {
+      "path": "src/New/Reduction/Zeros/Criterion.lean",
+      "from": 37,
+      "to": 84
+    },
+    {
+      "path": "src/New/Reduction/Data/AdmissibleData.lean",
+      "from": 361,
+      "to": 362
+    }
+  ],
+  "verified_links": [
+    {
+      "label": "Theorems B and C · MainInequality.lean:37–40",
+      "path": "src/New/Reduction/MainInequality.lean",
+      "from": 37,
+      "to": 40
+    },
+    {
+      "label": "A later criterion · Criterion.lean:74–83",
+      "path": "src/New/Reduction/Zeros/Criterion.lean",
+      "from": 74,
+      "to": 83
+    }
+  ],
+  "editor_note": "It found the two theorem names, but the third citation names a later result that assumes a remainder bound (line 77). The direct use of star_inequality is in Data.primeRemainder_le, in a file the search did not return."
+}
